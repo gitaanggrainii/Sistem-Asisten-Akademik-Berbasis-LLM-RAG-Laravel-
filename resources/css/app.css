@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-slate-50 font-sans text-slate-900 antialiased;
+    }
+
+    ::selection {
+        @apply bg-primary-100 text-primary-700;
+    }
+}
+
+@layer components {
+    /* Form — dipakai komponen x-ui.input/select/textarea dan input mentah di form dinamis (Alpine) */
+    .form-label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+
+    .form-control {
+        @apply block w-full rounded-lg border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primary-500 focus:ring-primary-500 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+    }
+
+    .form-control-sm {
+        @apply py-2;
+    }
+
+    .form-control-error {
+        @apply border-red-300 text-red-900 focus:border-red-500 focus:ring-red-500;
+    }
+
+    .form-error {
+        @apply mt-1.5 text-xs font-medium text-danger;
+    }
+
+    .form-hint {
+        @apply mt-1.5 text-xs text-slate-500;
+    }
+
+    .form-checkbox {
+        @apply h-4 w-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500;
+    }
+
+    /* Tabel */
+    .th {
+        @apply whitespace-nowrap px-4 py-3 font-semibold;
+    }
+
+    .td {
+        @apply px-4 py-3 align-middle;
+    }
+
+    /* Isi pesan chat / konten AI yang memakai markdown sederhana */
+    .prose-chat p + p,
+    .prose-chat p + ul,
+    .prose-chat ul + p {
+        @apply mt-2;
+    }
+
+    .prose-chat ul {
+        @apply list-disc space-y-1 pl-5;
+    }
+
+    .prose-chat ol {
+        @apply list-decimal space-y-1 pl-5;
+    }
+
+    .prose-chat strong {
+        @apply font-semibold;
+    }
+
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: theme('colors.slate.300') transparent;
+    }
+}
